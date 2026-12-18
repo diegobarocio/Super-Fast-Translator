@@ -15,6 +15,8 @@ mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp Info.plist "$app/Contents/Info.plist"
 cp LICENSE "$app/Contents/Resources/LICENSE"
 cp "$binary_dir/SuperFastTranslator" "$app/Contents/MacOS/SuperFastTranslator"
+# Debug symbols can contain absolute paths from the build machine.
+xcrun strip -S "$app/Contents/MacOS/SuperFastTranslator"
 
 if [[ -n "${SFT_VERSION:-}" ]]; then
     [[ "$SFT_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { printf 'Expected a version like 0.1.0.\n' >&2; exit 1; }
